@@ -1,0 +1,5 @@
+    select g.id as group_id,  g.client_id, g.name as group_name,
+           CASE WHEN g.is_active = 1 THEN 'TRUE' ELSE 'FALSE' END AS active,
+            g.created_at, g.updated_at 
+     from crm.`groups` g 
+     where g.deleted_at is null

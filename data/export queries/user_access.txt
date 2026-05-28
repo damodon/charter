@@ -1,0 +1,15 @@
+SELECT
+    ROW_NUMBER() OVER (ORDER BY u.id, s.id) AS id,
+    u.id                                    AS user_id,
+    au.okta_user_id,
+    s.id                                    AS store_id
+FROM crm.policies p
+JOIN crm.users u    ON p.user_id = u.id
+JOIN crm.stores s   ON p.resource = s.id
+JOIN asset.users au ON au.email = u.email
+WHERE p.effect      = 'allow'
+  AND p.deleted_at  IS NULL
+  AND u.deleted_at  IS NULL
+  AND u.is_active   = 1
+  AND s.is_active   = 1
+  AND au.active     = 1

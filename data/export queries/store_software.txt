@@ -1,0 +1,14 @@
+SELECT
+    ROW_NUMBER() OVER (ORDER BY s.name ASC) AS store_software_id,
+    s.id                                    AS store_id,
+    1                                       AS charter_software_id,
+    s.iextract_id                     AS store_identifier,
+    1                                       AS active,
+    NULL                                    AS created_at,
+    NULL                                    AS updated_at,
+    ''                                      AS updated_by
+FROM crm.stores s
+WHERE s.iextract_id   IS NOT NULL
+and s.iextract_id != ''
+  AND s.is_active = 1
+ORDER BY s.name ASC

@@ -1,0 +1,5 @@
+note_id,store_id,note_content,created_by_user_id,created_at,updated_at,note_type
+1,dc1a173d-b071-4cc1-a0e9-3c5f9f63fb34,Epica Restart v1.5 completed successfully. Store confirmed system is running.,550e8400-e29b-41d4-a716-446655440101,2024-03-15 10:30:00,2024-03-15 10:30:00,standard
+2,dc1a173d-b071-4cc1-a0e9-3c5f9f63fb34,Called store re: Sigma resignation. Owner confirmed they are moving to IPA only.,550e8400-e29b-41d4-a716-446655440102,2024-04-20 14:15:00,2024-04-20 14:15:00,standard
+3,dc1a173d-b071-4cc1-a0e9-3c5f9f63fb35,New owner took over March 2024. Updated contact details. Mike Nguyen now primary contact.,550e8400-e29b-41d4-a716-446655440101,2024-03-10 09:45:00,2024-03-10 09:45:00,standard
+4,dc1a173d-b071-4cc1-a0e9-3c5f9f63fb38,Store flagged interest in adding Reportal. Follow up with BDM Brett Wilson.,550e8400-e29b-41d4-a716-446655440107,2024-05-01 11:00:00,2024-05-01 11:00:00,standard

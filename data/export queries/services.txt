@@ -1,0 +1,7 @@
+    select 
+    s.id as service_id, 
+    s.name as service_name, 
+    s.url as default_url, 
+    s.logo as logo_url, 
+      CASE WHEN s.is_active = 1 THEN 'TRUE' ELSE 'FALSE' END AS active
+    from crm.services s 

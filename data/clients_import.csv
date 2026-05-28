@@ -1,0 +1,155 @@
+client_id,client_name,client_type,active,key_contact_name,key_contact_phone,key_contact_email,address_num,address_name,address_type,address_suburb,address_city,address_postcode,address_state
+0c93bc52-a0d1-4fad-90aa-4d86ba055c0d,Independent Pharmacies of Australia,standard,TRUE,[NULL],[NULL],[NULL],15,Chapel,Street,Cremorne,City of Yarra,3121,VIC
+2ac9d987-3243-4ab2-b42b-c9dea64e70cd,Johnson's Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],22,Dellwood,Street,South Granville,Cumberland City Council,2142,NSW
+2ed763c8-d497-4338-80fe-97936835b204,Erina Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],148,Central Coast,Highway,Erina,Central Coast Council,2250,NSW
+30adabd8-ad8d-4e3b-8e3d-9ff5c6ed6073,St Helens,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+3cb7e51e-c66c-4260-bd41-6e0394c8d349,Seaview Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+413537cc-6637-4e38-99d9-d81dd19597f9,combined data source client1,standard,TRUE,[NULL],[NULL],[NULL],123,Eagle,Street,Brisbane City,Brisbane City,4000,QLD
+474ec4fd-3b01-4403-a776-3dbbde719299,Woy Woy Pharmacy,standard,TRUE,Salim Nathwani,243411101,office.woywoypharmacy@gmail.com,43,Blackwall,Road,Woy Woy,Central Coast Council,2256,NSW
+4881e23f-f223-4e34-8690-57736e567504,Kilmartin,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+61a2b875-3115-402b-8c8c-65e28a9a20cf,Claremont Chemist and News,standard,TRUE,[NULL],[NULL],[NULL],20,Bay View,Terrace,Claremont,Town of Claremont,6010,WA
+62a1665d-884f-473e-9507-fe3f452abde1,Cooleman Court Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],Shop 15,Brierly,Street,Weston,,2611,ACT
+63bc4738-f23a-4f4f-a78b-792ddc5be689,Beerwah Medical Centre Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],74,Simpson,Street,Beerwah,Sunshine Coast Regional,4519,QLD
+6cde2b51-be98-44a4-a8a0-8e5c8a5311de,Barcaldine Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],91,Oak,Street,Barcaldine,Barcaldine Regional,4725,QLD
+8f9ce33b-c708-424c-9bbf-49202146e452,Bailey Road Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+915baba6-b54b-421e-9e3d-a46a3b69d290,Caring Pharmacy Joondanna,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+934685f4-3bfc-4399-9462-4e1647a3542f,Your Chemist Shop Martin Place,standard,TRUE,[NULL],[NULL],[NULL],25,Martin,Place,Sydney,City of Sydney,2000,NSW
+a303395b-327b-4442-9962-7e0430dcc1dc,High Wycombe Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],530,Kalamunda,Road,High Wycombe,City of Kalamunda,6057,WA
+adf5e59d-ee6a-4d5b-a467-b9b15be92de5,HealthSmart Pharmacy St Marys North,standard,TRUE,[NULL],[NULL],[NULL],15,Parklawn,Place,North Saint Marys,City of Penrith,2760,NSW
+ae8e9baa-c0fa-488d-86ce-77856ad27928,HealthSmart Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+bcee23eb-0f8f-4dc8-8f6a-b82e84bb533a,Gidgegannup Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],2071,Toodyay,Road,Gidgegannup,City of Swan,6083,WA
+bd55b2e8-2870-4b91-9f0a-61bedb17644f,Diamond Creek,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+d278b3a4-9fee-4f85-a91d-a08720730d95,Padbury Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+dcf86ba1-c61a-49b3-8f66-5857e8d583ad,Beerwah Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],17,Peachester,Road,Beerwah,Sunshine Coast Regional,4519,QLD
+e15a03a0-1e5f-4443-a3da-f20fd177d8b0,Emerald Village Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+e56ccbde-eab2-486a-9c4e-395e5a289ffd,Greta Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+f376e781-f632-4451-a0d2-39b7e1d36ea5,Chemist on Redleaf,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+f62a549c-d930-4f4a-89b1-80cd19933d41,Prospect Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],211,Churchill,Road,Prospect,City of Prospect,5082,SA
+08ba5f97-ef93-4063-b191-33ceea1db855,Talented Tetrap Client,standard,TRUE,[NULL],[NULL],[NULL],55,Market,Street,Sydney,Council of the City of Sydney,2000,NSW
+08c7e8cd-9362-4f2d-bcaa-1e11b6adb881,Mount Hawthorn & Royal St Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],,,[NULL],Mount Hawthorn,City of Vincent,6016,WA
+156b83db-5e47-41d2-8bd7-4cc37658f59b,Deloraine and Meander Valley Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],62-64,Emu Bay,Road,Deloraine,Meander Valley Council,7304,TAS
+32b7176a-ca5d-4766-9511-539e689d41c3,Pharmacy Care,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+340e4d66-6ce5-42a8-862b-c8ddb93aca26,Star Pharmacy group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+90fc605f-06d3-49e9-9f37-372f6ee0aa5a,CURA,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+9d0b0ac4-0c0e-4c09-8841-1179bde7856e,Grand Plaza Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+d1b402fb-558a-441d-9614-0fb5ccd59d78,Keith Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+dda9afa8-571d-4354-8982-17029fe90e85,Buy It Right Marketing,standard,TRUE,Mardy,1300104242,[NULL],344,Queen,Street,Brisbane City,Brisbane City,4000,QLD
+e84eb3cf-b4c0-4274-a2ca-82c65a4cdb28,Map Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],137,Nebo,Road,West Mackay,Mackay Regional,4740,QLD
+ecfc6bac-1eda-495d-adfa-cb33cc7387c2,Your Pharmacy Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+1b1c017a-e51d-465e-95e1-3448f121e237,"Great Southern Community Chemist, Katanning and Kojonup Pharmacy",standard,TRUE,[NULL],[NULL],[NULL],132,Clive,Street,Katanning,Shire of Katanning,6317,WA
+57b635c6-7835-4549-96c9-9af99763d3f4,Warwick Friendlies Society Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],106,Palmerin,Street,Warwick,Southern Downs Regional,4370,QLD
+6595535a-69d8-4f25-b97a-37fc89a08a95,Robertsons Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+687d2741-2446-400a-b374-bea2a0965dc0,Michaels Group,standard,TRUE,[NULL],[NULL],[NULL],248,Stirling,Highway,Claremont,Town of Claremont,6010,WA
+ad62d2e8-2747-4d09-ad94-828d27775346,Healthy Retail,standard,TRUE,[NULL],[NULL],[NULL],,,[NULL],,,,SA
+da8cc44e-6bd5-4105-b809-6a6646dfd073,7 Day Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+03a451ac-d118-4ec7-9ec8-b83e75cd1a5b,Clinicare Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+63482fec-c1ca-4871-a50b-1542dad1edcf,Fullife,standard,TRUE,[NULL],[NULL],[NULL],Shop 50,Childs,Road,Mill Park,[NULL],3082,VIC
+c83c0ff8-59f9-4170-8622-07d54bf43a4e,Chemsave,standard,TRUE,[NULL],[NULL],[NULL],26,Brookhollow,Avenue,Norwest,The Hills Shire,2153,NSW
+e908b1ae-2d08-462a-bead-19abb0ab7c23,Mullein,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+0c24e499-9c5c-40dd-a57f-1fa316f9373b,C1,standard,TRUE,[NULL],[NULL],[NULL],,,[NULL],,,,VIC
+503fd757-c9d6-4617-9ad9-51943e2566d8,Pharmacy Focus,standard,TRUE,[NULL],[NULL],[NULL],Nov-13,Main,Street,Mount Annan,Camden Council,2567,NSW
+7974440b-4d1f-4c38-b008-0ae15bc0f333,Direct Chemist Outlet Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+7a82af01-b360-47a9-9b95-bbc87f9cda53,Penna's Pharmacy,standard,TRUE,,[NULL],,18/207 ,Edensor,Road,Edensor Park,Edensor Park,2176,NSW
+d808eea4-22c9-4b89-a059-bbd45e490180,Community Care Chemist Friendly Society Ltd ,standard,TRUE,[NULL],[NULL],[NULL],28,Church,Street,North Geelong,Greater Geelong City,3215,VIC
+11dde775-05b4-4078-8b2c-3d834d8eec98,Platinum Pass Group ,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+4c9e18fe-4560-44df-bc7f-6c3d260f4e7b,API,standard,TRUE,[NULL],[NULL],[NULL],637,Flinders,Street,Docklands,City of Melbourne,3008,VIC
+66b1e183-fa3c-4fa0-9e38-22a457a68943,PriceSave,standard,TRUE,[NULL],[NULL],[NULL],10,Bridge,Street,Sydney,City of Sydney,2000,NSW
+5a6f3184-949f-43d8-b138-b2702781b087,Medicines R Us Management Pty Ltd,standard,TRUE,[NULL],[NULL],[NULL],25,Solent,Circuit,Baulkham Hills,The Hills Shire Council,2153,NSW
+de541a75-e191-4c27-80df-db24f1cdbdcb,UFS Bendigo,standard,TRUE,[NULL],[NULL],[NULL],63-65,Bridge,Street,Bendigo,Greater Bendigo City,3550,VIC
+74a581ba-c7c2-4dc9-a766-127dbafe9891,Footes Pharmacy Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+8963dd7e-6231-4fc3-9111-41f0e106d78b,charley client1,standard,TRUE,[NULL],[NULL],[NULL],123,Eagle,Street,Brisbane City,Brisbane City,4000,QLD
+4fe90117-8e13-472a-8339-62bfce82b9c3,Infinity Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+c035ae95-fe16-4b18-8fdd-46d594a1647f,Chemist King,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+680633d0-2649-4683-984e-e568c6355ace,Greenleaf Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+a4787989-bf36-4e78-bbf6-674143d75f8b,Slade,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+23816dd9-c36e-4490-9e15-6e0006b9dab7,Complete Care Pharmacy,standard,TRUE,[NULL],[NULL],[NULL],,South Creek,Road,Wheeler Heights,Northern Beaches Council,2097,NSW
+514e7cd3-bbb9-49eb-929f-a375e783698c,Caremore Group,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+087285ff-8e57-48be-ac0e-74ef428c2390,Revive,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+68d7d210-aa24-413d-801c-69e94e6d3c56,PharmaSave,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+250fa61b-cdd2-4c80-ba02-f570beae4686,Live Life,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+9054cec1-e051-4892-a7f4-7a7bbf70abe5,Wholelife Pharmacy & Healthfoods,standard,TRUE,,,,U3 9,Gardner,Close,Milton,Brisbane,4064,QLD
+f49a227c-babb-4543-9c6e-83a098634acb,Apex,standard,TRUE,[NULL],[NULL],[NULL],,Chapel,Street,Cremorne,Yarra City,3121,VIC
+bc7f5163-46cf-43dd-9291-5651be5ccd17,SOUL PATTINSON CHEMIST,standard,TRUE,[NULL],[NULL],[NULL],,TBD,Other,TBD,,2000,NSW
+d3cd7dc5-5919-4f0c-b09c-84298b80c600,Chemist Discount Centre Group,standard,TRUE,[NULL],[NULL],[NULL],"Build 2,6",Wedgewood,Road,Hallam,Victoria,3803,VIC
+3d3f9a0e-441e-464a-bad2-6982fcd0a09e,PHARMACIST ADVICE,standard,TRUE,[NULL],[NULL],[NULL],,TBD,Other,TBD,,2000,NSW
+9e1340d2-856a-4c72-9a69-5a05064cf769,Instigo,standard,TRUE,,,,28,OConnell,Street,Sydney,Sydney,2000,NSW
+7ce18bbc-9945-4bb0-b80e-3834a17d0acf,AVA,standard,TRUE,[NULL],[NULL],[NULL],17,Chapel,Street,Cremorne,City of Yarra,3121,VIC
+5d01e57a-dcf4-414d-bec5-12718a79a9e1,Advantage Pharmacy,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+5f716891-15a3-4582-8a82-84a12999596d,Pharmacy Alliance,standard,TRUE,,[NULL],,15/17,Chapel,Street,Cremorne, ,3121,VIC
+9e935b69-abff-42f8-9757-012c1fc73d77,CLUB PREMIUM,standard,TRUE,[NULL],[NULL],[NULL],,TBD,Other,TBD,,2000,NSW
+adc62db1-0901-406a-9bd7-730f0d972ff3,Medmate,standard,TRUE,,,, , ,Street, , ,0,VIC
+01e5ee7e-3852-4f4a-8013-66583f25aca6,Sigma Healthcare,standard,TRUE,,[NULL],,2125,Dandenong,Road,Clayton,City of Monash,3168,VIC
+5e451a03-2f5f-406a-a6fe-fe4e97983d6b,BIR,standard,TRUE,[NULL],[NULL],[NULL], , ,Street, , ,0,VIC
+207a25ed-2d36-481b-9eb5-dc3feaa8bc26,IPA,standard,TRUE,[NULL],1300001724,[NULL],,Chapel,Street,Cremorne,City of Yarra,3121,VIC
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,

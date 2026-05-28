@@ -1,0 +1,5 @@
+secondary_group_id,secondary_group_name,client_id,visible_to_users,active,created_at,updated_at,updated_by
+1,Max's Group,207a25ed-2d36-481b-9eb5-dc3feaa8bc26,true,true,2024-03-10 09:00:00,2024-03-10 09:00:00,550e8400-e29b-41d4-a716-446655440101
+2,Max's Group,01e5ee7e-3852-4f4a-8013-66583f25aca6,true,true,2024-03-10 09:00:00,2024-03-10 09:00:00,550e8400-e29b-41d4-a716-446655440101
+3,VIC Metro Stores,207a25ed-2d36-481b-9eb5-dc3feaa8bc26,false,true,2024-03-10 09:00:00,2024-03-10 09:00:00,550e8400-e29b-41d4-a716-446655440101
+4,QLD North Region,01e5ee7e-3852-4f4a-8013-66583f25aca6,false,true,2024-03-10 09:00:00,2024-03-10 09:00:00,550e8400-e29b-41d4-a716-446655440101

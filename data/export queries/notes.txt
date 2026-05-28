@@ -1,0 +1,11 @@
+SELECT
+    ROW_NUMBER() OVER (ORDER BY s.name ASC)                          AS note_id,
+    s.id                                                             AS store_id,
+    REPLACE(REPLACE(REPLACE(s.notes, '\r\n', ' - '), '\r', ' - '), '\n', ' - ') AS note_content,
+    '550e8400-e29b-41d4-a716-446655440102'                           AS created_by_user_id,
+    ''                                                               AS created_at,
+    ''                                                               AS updated_at,
+    'header_general'                                                 AS note_type
+FROM crm.stores s
+WHERE s.notes IS NOT NULL
+  AND s.notes != ''

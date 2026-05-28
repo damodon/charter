@@ -1,0 +1,26 @@
+SELECT
+    ROW_NUMBER() OVER (ORDER BY scs.client_id, sg.group_id, scs.service_id) AS enrollment_id,
+    scs.store_id,
+    scs.client_id,
+    sg.group_id,
+    scs.service_id,  
+    ''                                                          AS client_store_id,
+    DATE_FORMAT(scs.created_at, '%Y-%m-%d')                   AS installed_date,
+    CASE WHEN scs.is_active = 0
+         THEN DATE_FORMAT(scs.updated_at, '%Y-%m-%d')
+         ELSE NULL END                                         AS resigned_date,
+    CASE WHEN scs.client_id = '01e5ee7e-3852-4f4a-8013-66583f25aca6'
+         THEN DATE_FORMAT(s.resignation_notification_at, '%Y-%m-%d')
+         ELSE NULL END                                         AS resignation_notification_date,
+    CASE WHEN scs.is_active = 1 THEN 'TRUE' ELSE 'FALSE' END  AS active
+FROM crm.stores_clients_services scs
+JOIN crm.stores_groups sg ON sg.store_id = scs.store_id
+JOIN crm.groups g         ON g.id = sg.group_id AND g.client_id = scs.client_id
+JOIN crm.stores s         ON s.id = scs.store_id
+join crm.services s2 on scs.service_id = s2.id 
+WHERE scs.deleted_at IS NULL
+  AND sg.deleted_at IS NULL
+  and s2.deleted_at is NULL 
+  and s2.is_active = 1
+  and g.is_active =1
+  and g.deleted_at is null

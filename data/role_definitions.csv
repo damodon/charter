@@ -1,0 +1,8 @@
+role_id,code,display_name,behaviour,active
+1,TM,Territory Manager,account_manager,true
+2,BDM,Business Development Manager,account_manager,true
+3,KAM,Key Account Manager,account_manager,true
+4,STORE,Store User,store_user,true
+5,HO,Head Office,headoffice,true
+6,SUPERADMIN,Super Admin,superadmin,true
+7,GU,Group User,group_user,true

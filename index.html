@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charter CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/charter.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     LOADING SCREEN
+════════════════════════════════════════ -->
+<div id="loading-screen" style="display:none;position:fixed;inset:0;background:#f8fafc;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+  <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="18" r="10" stroke="#1B2E4B" stroke-width="7" fill="none"/>
+    <line x1="50" y1="28" x2="50" y2="55" stroke="#1B2E4B" stroke-width="7" stroke-linecap="round"/>
+    <line x1="50" y1="55" x2="28" y2="77" stroke="#1B2E4B" stroke-width="7" stroke-linecap="round"/>
+    <line x1="50" y1="55" x2="72" y2="77" stroke="#1B2E4B" stroke-width="7" stroke-linecap="round"/>
+    <line x1="30" y1="45" x2="70" y2="45" stroke="#1B2E4B" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:#64748b;font-weight:500;">Loading Charter…</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     LOGIN SCREEN
+════════════════════════════════════════ -->
+<div id="login-screen" style="display:none;">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg class="anchor-logo" width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="10" stroke="#1B2E4B" stroke-width="7" fill="none"/>
+        <line x1="50" y1="28" x2="50" y2="42" stroke="#1B2E4B" stroke-width="7" stroke-linecap="round"/>
+        <line x1="28" y1="42" x2="72" y2="42" stroke="#1B2E4B" stroke-width="7" stroke-linecap="round"/>
+        <rect x="34" y="50" width="7" height="22" rx="2" fill="#1B2E4B"/>
+        <rect x="46" y="44" width="7" height="28" rx="2" fill="#1B2E4B"/>
+        <rect x="58" y="50" width="7" height="22" rx="2" fill="#1B2E4B"/>
+        <path d="M20 62 Q16 72 26 78 L50 88 L74 78 Q84 72 80 62" stroke="#1B2E4B" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M20 62 Q10 58 14 48" stroke="#1B2E4B" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M80 62 Q90 58 86 48" stroke="#1B2E4B" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="login-logo-text">CHARTER</span>
+    </div>
+    <div class="login-title">Welcome back</div>
+    <div class="login-subtitle">Sign in to your account to continue</div>
+    <div class="login-group">
+      <label class="login-label">Email address</label>
+      <input class="login-input" id="login-email" type="email" placeholder="you@example.com" value="admin@charter.com.au">
+    </div>
+    <div class="login-group">
+      <label class="login-label">Password</label>
+      <input class="login-input" id="login-password" type="password" placeholder="••••••••" value="password">
+    </div>
+    <div class="login-error" id="login-error">Invalid email or password. Please try again.</div>
+    <button class="login-btn" onclick="doLogin()">Sign in to Charter</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     MAIN APP
+════════════════════════════════════════ -->
+<div id="app" style="display:none;">
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div id="logo-area" onclick="showPage('stores')">
+      <svg class="anchor-logo" width="26" height="26" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="18" r="10" stroke="white" stroke-width="7" fill="none"/>
+        <line x1="50" y1="28" x2="50" y2="42" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        <line x1="28" y1="42" x2="72" y2="42" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        <rect x="34" y="50" width="7" height="22" rx="2" fill="white"/>
+        <rect x="46" y="44" width="7" height="28" rx="2" fill="white"/>
+        <rect x="58" y="50" width="7" height="22" rx="2" fill="white"/>
+        <path d="M20 62 Q16 72 26 78 L50 88 L74 78 Q84 72 80 62" stroke="white" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M20 62 Q10 58 14 48" stroke="white" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M80 62 Q90 58 86 48" stroke="white" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span id="logo-text">CHARTER</span>
+    </div>
+
+    <div id="user-area">
+      <span id="user-name">Super Admin</span>
+      <button id="logout-btn" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div id="nav">
+    <div class="nav-item active" onclick="showPage('stores')" id="nav-stores">Stores</div>
+    <div class="nav-item" onclick="showPage('clients')" id="nav-clients">Clients</div>
+    <div class="nav-item" onclick="showPage('groups')" id="nav-groups">Groups</div>
+    <div class="nav-item" onclick="showPage('users')" id="nav-users">Users</div>
+    <div class="nav-item" onclick="showPage('services')" id="nav-services">Services</div>
+    <div class="nav-dropdown">
+      <div class="nav-item" id="nav-configurables">Configurables ▾</div>
+      <div class="nav-dropdown-menu">
+        <div class="nav-dropdown-item" onclick="showConfigTab('banners')">Banners</div>
+        <div class="nav-dropdown-item" onclick="showConfigTab('pos')">POS Software</div>
+        <div class="nav-dropdown-item" onclick="showConfigTab('dispense')">Dispense Software</div>
+        <div class="nav-dropdown-item" onclick="showConfigTab('software')">Software</div>
+        <div class="nav-dropdown-item" onclick="showConfigTab('roles')">Roles</div>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <div class="nav-item" id="nav-reports">Reports ▾</div>
+      <div class="nav-dropdown-menu">
+        <div class="nav-dropdown-item" onclick="showReportPage('storecount')">Store Count</div>
+      </div>
+    </div>
+    <div id="global-search-wrap" style="margin-left:auto;display:flex;align-items:center;padding:0 8px;">
+      <div style="position:relative;">
+        <input id="global-search-input" type="text" placeholder="Search stores &amp; users…" autocomplete="off"
+               oninput="globalSearchInput()" onkeydown="globalSearchKeydown(event)"
+               style="width:220px;padding:6px 12px;font-size:13px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-1);outline:none;">
+        <div id="global-search-dropdown" style="display:none;position:absolute;top:calc(100% + 6px);right:0;width:320px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);z-index:300;overflow:hidden;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <!-- ── STORES LIST ── -->
+    <div class="page active" id="page-stores">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Stores</div>
+          <div class="page-subtitle" id="stores-count-label">Loading...</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" onclick="showAdvancedSearch()">Advanced Search</button>
+          <button class="btn btn-primary" onclick="showAddStoreModal()">+ Add Store</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="filters-bar" style="margin:0;flex:1;">
+            <input class="search-input" id="store-search" type="text" placeholder="Name, CH code, KIA ID, phone..." oninput="filterStores()">
+            <select class="filter-select" id="store-filter-state" onchange="filterStores()">
+              <option value="">All states</option>
+              <option>VIC</option><option>NSW</option><option>QLD</option>
+              <option>SA</option><option>WA</option><option>TAS</option>
+              <option>NT</option><option>ACT</option>
+            </select>
+            <select class="filter-select" id="store-filter-active" onchange="filterStores()">
+              <option value="">All statuses</option>
+              <option value="active">Active only</option>
+              <option value="inactive">Inactive only</option>
+              <option value="closed">Closed only</option>
+            </select>
+            <select class="filter-select" id="store-sort" onchange="filterStores()">
+              <option value="name">Sort: Name A–Z</option>
+              <option value="ch_code">Sort: CH Code</option>
+              <option value="state">Sort: State</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="stores-table">
+            <thead>
+              <tr>
+                <th>CH Code</th>
+                <th>Store Name</th>
+                <th>KIA ID</th>
+                <th>Phone</th>
+                <th>POS</th>
+                <th>State</th>
+                <th>Local Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="stores-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="stores-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ── STORE RECORD ── -->
+    <div class="page" id="page-store-record">
+      <div class="record-banner record-banner--store">
+        <button class="record-banner-back" onclick="showPage('stores')">← Back to Stores</button>
+        <span class="record-banner-sep"></span>
+        <span class="record-banner-label">Store Record</span>
+      </div>
+      <div class="record-hero" id="store-hero">
+        <div>
+          <div class="record-hero-title" id="store-record-name"></div>
+          <div class="record-hero-meta" id="store-record-meta"></div>
+        </div>
+        <div class="record-hero-actions" id="store-hero-actions">
+        </div>
+      </div>
+
+      <div id="store-header-notes"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('store','details',this)">Details</button>
+        <button class="tab-btn" onclick="switchTab('store','services',this)">Services</button>
+        <button class="tab-btn" onclick="switchTab('store','software',this)">Software</button>
+        <button class="tab-btn" onclick="switchTab('store','users',this)">Users</button>
+        <button class="tab-btn" onclick="switchTab('store','notes',this)">Notes</button>
+      </div>
+
+      <!-- Details Tab -->
+      <div class="tab-content active" id="store-tab-details">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Store Details</span>
+            <div id="store-details-actions">
+              <button class="btn btn-primary btn-sm" id="store-edit-btn" onclick="toggleStoreEdit(true)">Edit</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="store-details-view">
+              <div class="field-section">
+                <div class="field-section-title">Identification</div>
+                <div class="form-grid">
+                  <div class="form-group"><span class="form-label">Store ID</span><span class="form-value-mono" id="sv-store-id"></span></div>
+                  <div class="form-group"><span class="form-label">CH Code</span><span class="form-value-mono" id="sv-ch-code"></span></div>
+                  <div class="form-group"><span class="form-label">KIA ID</span><span class="form-value-mono" id="sv-kia"></span></div>
+                  <div class="form-group"><span class="form-label">Banner</span><span class="form-value-lg" id="sv-banner"></span></div>
+                </div>
+              </div>
+              <div class="field-section">
+                <div class="field-section-title">Contact</div>
+                <div class="form-grid">
+                  <div class="form-group"><span class="form-label">Store Name</span><span class="form-value-lg" id="sv-name"></span></div>
+                  <div class="form-group"><span class="form-label">Phone</span><span class="form-value-lg" id="sv-phone"></span></div>
+                  <div class="form-group"><span class="form-label">Email</span><span class="form-value-lg" id="sv-email"></span></div>
+                  <div class="form-group full"><span class="form-label">Street Address</span><span class="form-value-lg" id="sv-address"></span></div>
+                </div>
+              </div>
+              <div class="field-section">
+                <div class="field-section-title">Software</div>
+                <div class="form-grid">
+                  <div class="form-group"><span class="form-label">Dispense Software</span><span class="form-value-lg" id="sv-dispense"></span></div>
+                  <div class="form-group"><span class="form-label">POS Software</span><span class="form-value-lg" id="sv-pos"></span></div>
+                </div>
+              </div>
+              <div class="field-section">
+                <div class="field-section-title">Data</div>
+                <div class="form-grid">
+                  <div class="form-group"><span class="form-label">Last Sales</span><span class="form-value-lg" id="sv-last-sales"></span></div>
+                  <div class="form-group"><span class="form-label">Last Stock</span><span class="form-value-lg" id="sv-last-stock"></span></div>
+                  <div class="form-group"><span class="form-label">Last Dispense</span><span class="form-value-lg" id="sv-last-dispense"></span></div>
+                  <div class="form-group"><span class="form-label">Last Invoice</span><span class="form-value-lg" id="sv-last-invoice"></span></div>
+                </div>
+              </div>
+              <div class="field-section">
+                <div class="field-section-title">Status</div>
+                <div class="form-grid">
+                  <div class="form-group"><span class="form-label">Active</span><span class="form-value-lg" id="sv-active"></span></div>
+                  <div class="form-group full"><span class="form-label">Last Updated</span><span class="form-value-lg" id="sv-updated"></span></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:none;" id="store-details-edit">
+              <div class="notice notice-info" style="margin-bottom:16px;">Editing store record — Save to apply or Cancel to discard.</div>
+              <div class="field-section">
+                <div class="field-section-title">Contact</div>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label">Store Name</label><input class="form-input" id="ei-name"></div>
+                  <div class="form-group"><label class="form-label">KIA ID</label><input class="form-input" id="ei-kia"></div>
+                  <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="ei-phone" oninput="this.value=this.value.replace(/[^0-9\s]/g,'')"></div>
+                  <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="ei-email"></div>
+                </div>
+              </div>
+              <div class="field-section">
+                <div class="field-section-title">Address</div>
+                <div style="margin-bottom:12px;">
+                  <label class="form-label" style="margin-bottom:5px;display:block;">Paste full address to auto-fill fields below</label>
+                  <div style="display:flex;gap:8px;">
+                    <input class="form-input" id="ei-parse-input" placeholder="e.g. Shop 2/11 Main Street Geelong VIC 3220" style="flex:1;">
+                    <button type="button" class="btn btn-secondary" onclick="parseAddress()">Parse</button>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label">Street Number</label><input class="form-input" id="ei-street-number" placeholder="e.g. 87 or Shop 2/11"></div>
+                  <div class="form-group"><label class="form-label">Street Name</label><input class="form-input" id="ei-street-name" placeholder="e.g. Percy Street"></div>
+                  <div class="form-group"><label class="form-label">Suburb</label><input class="form-input" id="ei-suburb"></div>
+                  <div class="form-group"><label class="form-label">State</label>
+                    <select class="form-select" id="ei-state">
+                      <option value="">— Select —</option>
+                      <option>VIC</option><option>NSW</option><option>QLD</option>
+                      <option>SA</option><option>WA</option><option>TAS</option>
+                      <option>NT</option><option>ACT</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label class="form-label">Postcode</label><input class="form-input" id="ei-postcode" placeholder="e.g. 3305"></div>
+                </div>
+              </div>
+              <div class="field-section">
+                <div class="field-section-title">Classification</div>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label">Banner</label><select class="form-select" id="ei-banner"></select></div>
+                  <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="ei-active"><option value="active">Active</option><option value="inactive">Inactive</option><option value="closed">Closed</option></select></div>
+                  <div class="form-group"><label class="form-label">Dispense Software</label><select class="form-select" id="ei-dispense"></select></div>
+                  <div class="form-group"><label class="form-label">POS Software</label><select class="form-select" id="ei-pos"></select></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <button class="btn btn-primary" onclick="saveStoreEdit()">Save changes</button>
+                <button class="btn btn-secondary" onclick="toggleStoreEdit(false)">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Tab -->
+      <div class="tab-content" id="store-tab-services">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Service Enrollments</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddEnrollmentModal()">+ Add Enrollment</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Service</th><th>Client</th><th>Group</th><th>Client Store ID</th><th>Installed</th><th>Resignation Notice</th><th>Resigned</th><th>Status</th><th></th></tr></thead>
+              <tbody id="store-services-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Software Tab -->
+      <div class="tab-content" id="store-tab-software">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Software</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddStoreSoftwareModal()">+ Add Software</button>
+          </div>
+          <div id="store-software-content">
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="tab-content" id="store-tab-users">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Store Users</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddStoreUserModal()">+ Add User</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Services</th><th>Status</th><th></th></tr></thead>
+              <tbody id="store-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes Tab -->
+      <div class="tab-content" id="store-tab-notes">
+        <div style="margin-bottom:16px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary btn-sm" onclick="showAddNoteModal()">+ Add Note</button>
+        </div>
+        <div id="store-notes-list"></div>
+      </div>
+    </div>
+
+    <!-- ── CLIENTS LIST ── -->
+    <div class="page" id="page-clients">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Clients</div>
+          <div class="page-subtitle">Ordered by active store count</div>
+        </div>
+        <button class="btn btn-primary" onclick="showAddClientModal()">+ Add Client</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="filters-bar" style="margin:0;">
+            <input class="search-input" id="client-search" type="text" placeholder="Search clients..." oninput="filterClients()">
+            <select class="filter-select" id="client-filter-type" onchange="filterClients()">
+              <option value="">All types</option>
+              <option value="standard">Standard</option>
+              <option value="owner_group">Owner Group</option>
+            </select>
+            <select class="filter-select" id="client-list-service-filter" onchange="filterClients()">
+              <option value="">All services</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="clients-thead"></thead>
+            <tbody id="clients-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="clients-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ── CLIENT RECORD ── -->
+    <div class="page" id="page-client-record">
+      <div class="record-banner record-banner--client">
+        <button class="record-banner-back" onclick="showPage('clients')">← Back to Clients</button>
+        <span class="record-banner-sep"></span>
+        <span class="record-banner-label">Client Record</span>
+      </div>
+      <div class="record-hero" id="client-hero">
+        <div>
+          <div class="record-hero-title" id="client-record-name"></div>
+          <div class="record-hero-meta" id="client-record-meta"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-white" onclick="toggleClientEdit()">Edit</button>
+        </div>
+      </div>
+
+      <div class="stat-tiles" id="client-stat-tiles"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('client','stores',this)">Stores</button>
+        <button class="tab-btn" onclick="switchTab('client','groups',this)">Groups</button>
+        <button class="tab-btn" onclick="switchTab('client','users',this)">Users</button>
+        <button class="tab-btn" onclick="switchTab('client','services',this)">Services</button>
+      </div>
+
+      <div class="tab-content active" id="client-tab-stores">
+        <div class="card">
+          <div class="card-header">
+            <div class="filters-bar" style="margin:0;">
+              <input class="search-input" id="client-store-search" type="text" placeholder="Search stores..." oninput="renderClientStores()">
+              <select class="filter-select" id="client-store-status-filter" onchange="renderClientStores()">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="resigned">Resigned</option>
+              </select>
+              <select class="filter-select" id="client-service-filter-select" onchange="onClientServiceFilterChange()">
+                <option value="">All services</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="exportClientStores()">↓ Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>CH Code</th><th>Store Name</th><th>State</th><th>Enrollment Status</th><th>Store Status</th></tr></thead>
+              <tbody id="client-stores-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="client-tab-groups">
+        <div style="margin-bottom:16px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary btn-sm" onclick="showAddGroupModal()">+ Add Group</button>
+        </div>
+        <div id="client-groups-list"></div>
+      </div>
+
+      <div class="tab-content" id="client-tab-users">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody id="client-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="client-tab-services">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Configured Services</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddClientSystemModal()">+ Add System</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Service</th><th>Default URL</th><th>Client URL Override</th><th></th></tr></thead>
+              <tbody id="client-services-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GROUPS LIST ── -->
+    <div class="page" id="page-groups">
+      <div class="page-header">
+        <div><div class="page-title">Groups</div><div class="page-subtitle">Primary and secondary groups</div></div>
+        <button class="btn btn-primary" onclick="showAddGroupDirectModal()">+ Add Group</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="filters-bar" style="margin:0;flex:1;">
+            <input class="search-input" id="group-search" type="text" placeholder="Search groups..." oninput="filterGroups()">
+            <select class="filter-select" id="group-filter-client" onchange="filterGroups()"><option value="">All clients</option></select>
+            <select class="filter-select" id="group-filter-type" onchange="filterGroups()">
+              <option value="">Primary & Secondary</option>
+              <option value="primary">Primary only</option>
+              <option value="secondary">Secondary only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Group Name</th><th>Client</th><th>Store Count</th><th>Group Type</th><th>Status</th></tr></thead>
+            <tbody id="groups-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="groups-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ── GROUP RECORD ── -->
+    <div class="page" id="page-group-record">
+      <div class="record-banner record-banner--group">
+        <button class="record-banner-back" onclick="showPage('groups')">← Back to Groups</button>
+        <span class="record-banner-sep"></span>
+        <span class="record-banner-label">Group Record</span>
+      </div>
+      <div class="record-hero">
+        <div>
+          <div class="record-hero-title" id="group-record-name"></div>
+          <div class="record-hero-meta" id="group-record-meta"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-white" id="group-edit-btn" onclick="editCurrentGroup()">Edit</button>
+          <button class="btn-white" id="group-stores-btn" onclick="openGroupStoresModal()">Add / Remove Stores</button>
+        </div>
+      </div>
+      <div class="stat-tiles" id="group-stat-tiles"></div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('group','stores',this)">Stores</button>
+        <button class="tab-btn" onclick="switchTab('group','users',this)">Users</button>
+      </div>
+      <div class="tab-content active" id="group-tab-stores">
+        <div class="card">
+          <div class="card-header">
+            <div></div>
+            <button class="btn btn-secondary btn-sm" onclick="exportGroupStores()">↓ Export CSV</button>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>CH Code</th><th>Store Name</th><th>State</th><th>Status</th></tr></thead>
+            <tbody id="group-stores-tbody"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="tab-content" id="group-tab-users">
+        <div class="card"><div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody id="group-users-tbody"></tbody>
+        </table></div></div>
+      </div>
+    </div>
+
+    <!-- ── SERVICES PAGE ── -->
+    <div class="page" id="page-services">
+      <div class="page-header">
+        <div><div class="page-title">Services</div></div>
+        <button class="btn btn-primary" onclick="showAddServiceModal()">+ Add Service</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Logo</th><th>Service Name</th><th>Default URL</th><th>Active Enrollments</th><th>Status</th><th></th></tr></thead>
+            <tbody id="services-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERVICE RECORD ── -->
+    <div class="page" id="page-service-record">
+      <div class="record-banner record-banner--service">
+        <button class="record-banner-back" onclick="showPage('services')">← Back to Services</button>
+        <span class="record-banner-sep"></span>
+        <span class="record-banner-label">Service Record</span>
+      </div>
+      <div class="record-hero">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div id="sr-hero-logo"></div>
+          <div>
+            <div class="record-hero-title" id="sr-name"></div>
+            <div class="record-hero-meta" id="sr-meta"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('sr','details',this)">Details</button>
+        <button class="tab-btn" onclick="switchTab('sr','allocation',this);renderUserAllocationTab()">User Allocation</button>
+      </div>
+      <div class="tab-content active" id="sr-tab-details">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Service Details</span>
+            <div id="sr-details-actions"></div>
+          </div>
+          <div id="sr-details-view" style="padding:20px;">
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Service Name</label><div id="srv-name" style="font-size:14px;"></div></div>
+              <div class="form-group"><label class="form-label">Default URL</label><div id="srv-url" style="font-size:14px;color:var(--text-2);"></div></div>
+              <div class="form-group" style="grid-column:1/-1;"><label class="form-label">Logo URL</label><div id="srv-logo-url" style="font-size:13px;color:var(--text-2);word-break:break-all;"></div></div>
+              <div class="form-group"><label class="form-label">Status</label><div id="srv-status"></div></div>
+            </div>
+          </div>
+          <div id="sr-details-edit" style="display:none;padding:20px;">
+            <div class="form-grid">
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Service Name *</label><input class="form-input" id="sre-name"></div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Default URL</label><input class="form-input" id="sre-url"></div>
+              <div class="form-group" style="margin-bottom:12px;grid-column:1/-1;">
+                <label class="form-label">Logo URL</label>
+                <input class="form-input" id="sre-logo" oninput="previewServiceLogo('sre-logo','sre-logo-preview')">
+                <div id="sre-logo-preview" style="margin-top:6px;min-height:36px;"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Status</label>
+                <select class="form-select" id="sre-active">
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <button class="btn btn-primary" onclick="saveServiceDetails()">Save</button>
+              <button class="btn btn-secondary" onclick="toggleServiceEdit(false)">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="sr-tab-allocation">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">User Allocation</span>
+          </div>
+          <div style="padding:20px;">
+            <div class="form-grid" style="margin-bottom:20px;">
+              <div class="form-group">
+                <label class="form-label">Role *</label>
+                <select class="form-select" id="ua-role" onchange="onAllocationRoleChange()">
+                  <option value="">— Select role —</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Client</label>
+                <select class="form-select" id="ua-client" onchange="onAllocationRoleChange()">
+                  <option value="">All clients</option>
+                </select>
+              </div>
+              <div class="form-group" id="ua-group-wrap" style="display:none;">
+                <label class="form-label">Group</label>
+                <select class="form-select" id="ua-group" onchange="updateAllocationPreview()">
+                  <option value="">No group filter</option>
+                </select>
+              </div>
+            </div>
+            <div id="ua-preview" style="margin-bottom:16px;font-size:13px;color:var(--text-2);min-height:20px;"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary" onclick="grantServiceAccess()">Grant Access</button>
+              <button class="btn btn-danger" onclick="removeServiceAccess()">Remove Access</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONFIGURABLES PAGE ── -->
+    <div class="page" id="page-configurables">
+      <div class="page-header">
+        <div><div class="page-title">Configurables</div></div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="cfg-tab-banners" onclick="switchConfigTab('banners',this)">Banners</button>
+        <button class="tab-btn" id="cfg-tab-pos" onclick="switchConfigTab('pos',this)">POS Software</button>
+        <button class="tab-btn" id="cfg-tab-dispense" onclick="switchConfigTab('dispense',this)">Dispense Software</button>
+        <button class="tab-btn" id="cfg-tab-software" onclick="switchConfigTab('software',this)">Software</button>
+        <button class="tab-btn" id="cfg-tab-roles" onclick="switchConfigTab('roles',this)">Roles</button>
+      </div>
+
+      <div class="tab-content active" id="cfg-content-banners">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Banners</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddConfigModal('banner')">+ Add Banner</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Banner Name</th><th>Status</th><th></th></tr></thead><tbody id="cfg-banners-tbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="cfg-content-pos">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">POS Software</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddConfigModal('pos')">+ Add POS Software</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Software Name</th><th>Company</th><th>Status</th><th></th></tr></thead><tbody id="cfg-pos-tbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="cfg-content-dispense">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Dispense Software</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddConfigModal('dispense')">+ Add Dispense Software</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Software Name</th><th>Company</th><th>Status</th><th></th></tr></thead><tbody id="cfg-dispense-tbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="cfg-content-software">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Software</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddConfigModal('software')">+ Add Software</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Software Name</th><th>Status</th><th></th></tr></thead><tbody id="cfg-software-tbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="cfg-content-roles">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Roles</span>
+            <button class="btn btn-primary btn-sm" onclick="showAddRoleModal()">+ Add Role</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Code</th><th>Display Name</th><th>Behaviour</th><th>Status</th><th></th></tr></thead><tbody id="cfg-roles-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USERS PAGE ── -->
+    <div class="page" id="page-users">
+      <div class="page-header">
+        <div><div class="page-title">Users</div></div>
+        <button class="btn btn-primary" onclick="showAddUserModal()">+ Add User</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="filters-bar" style="margin:0;">
+            <input class="search-input" id="user-search" type="text" placeholder="Search users..." oninput="filterUsers()">
+            <select class="filter-select" id="user-filter-role" onchange="filterUsers()">
+              <option value="">All roles</option>
+            </select>
+            <select class="filter-select" id="user-filter-active" onchange="filterUsers()">
+              <option value="">Active & Inactive</option>
+              <option value="true">Active only</option>
+              <option value="false">Inactive only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Client</th><th>Status</th></tr></thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="users-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ── USER RECORD ── -->
+    <div class="page" id="page-user-record">
+      <div class="record-banner record-banner--user">
+        <button class="record-banner-back" onclick="showPage('users')">← Back to Users</button>
+        <span class="record-banner-sep"></span>
+        <span class="record-banner-label">User Record</span>
+      </div>
+      <div class="record-hero">
+        <div>
+          <div class="record-hero-title" id="user-record-name"></div>
+          <div class="record-hero-meta" id="user-record-meta"></div>
+        </div>
+        <div style="display:flex;gap:8px;" id="user-hero-actions"></div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('user','details',this)">Details</button>
+        <button class="tab-btn" onclick="switchTab('user','stores',this)">Stores</button>
+        <button class="tab-btn" onclick="switchTab('user','groups',this)">Groups</button>
+        <button class="tab-btn" onclick="switchTab('user','services',this)">Services</button>
+      </div>
+      <div class="tab-content active" id="user-tab-details">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">User Details</span>
+            <div id="user-details-actions"></div>
+          </div>
+          <div id="user-details-view" style="padding:20px;">
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Display Name</label><div id="uv-display" style="font-size:14px;"></div></div>
+              <div class="form-group"><label class="form-label">Email</label><div id="uv-email" style="font-size:14px;color:var(--text-2);"></div></div>
+              <div class="form-group"><label class="form-label">First Name</label><div id="uv-first" style="font-size:14px;"></div></div>
+              <div class="form-group"><label class="form-label">Last Name</label><div id="uv-last" style="font-size:14px;"></div></div>
+              <div class="form-group"><label class="form-label">Phone</label><div id="uv-phone" style="font-size:14px;"></div></div>
+              <div class="form-group"><label class="form-label">Role</label><div id="uv-role"></div></div>
+              <div class="form-group"><label class="form-label">Client</label><div id="uv-client" style="font-size:14px;"></div></div>
+              <div class="form-group"><label class="form-label">Status</label><div id="uv-status"></div></div>
+            </div>
+          </div>
+          <div id="user-details-edit" style="display:none;padding:20px;">
+            <div id="ue-notice"></div>
+            <div class="form-grid">
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Display Name *</label><input class="form-input" id="ue-display"></div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Email *</label><input class="form-input" id="ue-email"></div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">First Name</label><input class="form-input" id="ue-first"></div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Last Name</label><input class="form-input" id="ue-last"></div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Phone</label><input class="form-input" id="ue-phone" oninput="this.value=this.value.replace(/[^0-9\s]/g,'')"></div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Role</label>
+                <select class="form-select" id="ue-role"></select>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Client</label>
+                <select class="form-select" id="ue-client"></select>
+              </div>
+              <div class="form-group"><label class="form-label">Status</label>
+                <select class="form-select" id="ue-active">
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+              <button class="btn btn-primary" onclick="saveUserEdit()">Save changes</button>
+              <button class="btn btn-secondary" onclick="toggleUserEdit(false)">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="user-tab-stores">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Store Access</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="downloadUserStoresCsv()">Export CSV</button>
+              <button class="btn btn-primary btn-sm" onclick="openUserStoresModal()">Add / Remove Stores</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>CH Code</th><th>Store Name</th><th>State</th><th>Status</th></tr></thead>
+              <tbody id="user-stores-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="user-tab-groups">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Group Allocation</span>
+            <button class="btn btn-primary btn-sm" onclick="openUserGroupsModal()">Add / Remove Groups</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Group Name</th><th>Client</th><th>Stores</th></tr></thead>
+              <tbody id="user-groups-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="user-tab-services">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Service Access</span>
+          </div>
+          <div id="user-services-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADVANCED SEARCH PAGE ── -->
+    <div class="page" id="page-advanced-search">
+      <button class="back-btn" onclick="showPage('stores')">← Back to Stores</button>
+      <div class="page-header">
+        <div><div class="page-title">Advanced Search</div></div>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Store Name</label><input class="form-input" id="as-name" placeholder="e.g. Portland"></div>
+            <div class="form-group"><label class="form-label">CH Code</label><input class="form-input" id="as-chcode" placeholder="e.g. CH000001"></div>
+            <div class="form-group"><label class="form-label">KIA ID</label><input class="form-input" id="as-kia" placeholder="e.g. 1710"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="as-phone" placeholder="e.g. 0355231035"></div>
+            <div class="form-group"><label class="form-label">Full Address</label><input class="form-input" id="as-address" placeholder="e.g. Percy Street Portland"></div>
+            <div class="form-group"><label class="form-label">iExtract / Software ID</label><input class="form-input" id="as-software-id" placeholder="e.g. 1710"></div>
+            <div class="form-group"><label class="form-label">Client Store Code</label><input class="form-input" id="as-client-store-id" placeholder="e.g. IPA-1710"></div>
+            <div class="form-group"><label class="form-label">State</label>
+              <select class="form-select" id="as-state">
+                <option value="">Any state</option>
+                <option>VIC</option><option>NSW</option><option>QLD</option>
+                <option>SA</option><option>WA</option><option>TAS</option><option>NT</option><option>ACT</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">POS Software</label><select class="form-select" id="as-pos"><option value="">Any POS</option></select></div>
+            <div class="form-group"><label class="form-label">Dispense Software</label><select class="form-select" id="as-dispense"><option value="">Any Dispense</option></select></div>
+            <div class="form-group"><label class="form-label">Status</label>
+              <select class="form-select" id="as-active">
+                <option value="">Active & Inactive</option>
+                <option value="true">Active only</option>
+                <option value="false">Inactive only</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="runAdvancedSearch()">Search</button>
+            <button class="btn btn-secondary" onclick="clearAdvancedSearch()">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="as-results-card" style="display:none;">
+        <div class="card-header"><span style="font-size:13px;font-weight:600;" id="as-results-label"></span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>CH Code</th><th>Store Name</th><th>KIA ID</th><th>Phone</th><th>State</th><th>Status</th><th></th></tr></thead>
+          <tbody id="as-results-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS ── -->
+    <div class="page" id="page-reports">
+      <div id="report-content">
+
+          <!-- Store Count report -->
+          <div id="report-storecount">
+            <div class="page-header" style="margin-bottom:20px;">
+              <div>
+                <div class="page-title">Store Count</div>
+                <div class="page-subtitle">Count stores enrolled for a service within a given period.</div>
+              </div>
+            </div>
+
+            <!-- Filters card -->
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-header"><span style="font-size:13px;font-weight:600;color:var(--navy);">Filters</span></div>
+              <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
+
+                <!-- Row 1: Client + Group + Services -->
+                <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;align-items:start;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Client</label>
+                    <div class="rpt-combo" id="sc-client-wrap">
+                      <input class="form-input rpt-combo-input" id="sc-client-input" placeholder="All clients" autocomplete="off"
+                             oninput="filterClientOptions()" onfocus="onClientComboFocus()">
+                      <div class="rpt-combo-panel" id="sc-client-panel" style="display:none;">
+                        <div id="sc-client-ms-options"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Group</label>
+                    <div class="rpt-combo" id="sc-group-wrap">
+                      <input class="form-input rpt-combo-input" id="sc-group-input" placeholder="All groups" autocomplete="off"
+                             oninput="filterGroupOptions()" onfocus="onGroupComboFocus()">
+                      <div class="rpt-combo-panel" id="sc-group-panel" style="display:none;">
+                        <div id="sc-group-ms-options"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Services <span style="color:#e11d48;font-weight:700;">*</span></label>
+                    <div class="rpt-combo" id="sc-services-wrap">
+                      <input class="form-input rpt-combo-input" id="sc-services-input" placeholder="Select services…" autocomplete="off"
+                             oninput="filterServiceOptions()" onfocus="onServiceComboFocus()">
+                      <div class="rpt-combo-panel" id="sc-services-panel" style="display:none;">
+                        <div id="sc-services-ms-options"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3: Status segmented control -->
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Status</label>
+                  <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;width:fit-content;">
+                    <button class="report-status-btn active" data-status="installed"     onclick="setReportStatus('installed')">Installed</button>
+                    <button class="report-status-btn"        data-status="notice_given"  onclick="setReportStatus('notice_given')">Notice Given</button>
+                    <button class="report-status-btn"        data-status="resigned"      onclick="setReportStatus('resigned')">Resigned</button>
+                    <button class="report-status-btn"        data-status="pending"       onclick="setReportStatus('pending')">Pending</button>
+                    <button class="report-status-btn"        data-status="as_is"         onclick="setReportStatus('as_is')">As Is</button>
+                  </div>
+                </div>
+
+                <!-- Row 4: Date range (hidden for Pending / As Is) -->
+                <div id="sc-date-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">From</label>
+                    <input class="form-input" type="date" id="sc-from" style="cursor:pointer;" onclick="this.showPicker()">
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">To</label>
+                    <input class="form-input" type="date" id="sc-to" style="cursor:pointer;" onclick="this.showPicker()">
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-primary" onclick="runStoreCountReport()">Run Report</button>
+                  <button class="btn btn-secondary" onclick="clearStoreCountReport()">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results card (hidden until run) -->
+            <div class="card" id="sc-results-card" style="display:none;">
+              <div class="card-header">
+                <span style="font-size:13px;font-weight:600;color:var(--navy);" id="sc-results-label"></span>
+                <button class="btn btn-secondary btn-sm" onclick="exportStoreCountCsv()">Export CSV</button>
+              </div>
+
+              <!-- Summary chips -->
+              <div id="sc-summary" style="padding:16px 20px 0;display:flex;gap:12px;flex-wrap:wrap;"></div>
+
+              <!-- Table -->
+              <div class="table-wrap" style="margin-top:12px;">
+                <table>
+                  <thead id="sc-results-thead"></thead>
+                  <tbody id="sc-results-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div><!-- /report-storecount -->
+      </div><!-- /report-content -->
+    </div><!-- /page-reports -->
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ════════════════════════════════════════
+     MODALS
+════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Modal</span>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn btn-secondary" id="modal-back-btn" style="display:none;">← Back</button>
+      <button class="btn btn-secondary" onclick="closeModalDirect()">Cancel</button>
+      <button class="btn btn-primary" id="modal-confirm-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- JS — order matters: data first, then helpers, then modules, then app -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/stores.js"></script>
+<script src="js/clients.js"></script>
+<script src="js/groups.js"></script>
+<script src="js/services.js"></script>
+<script src="js/configurables.js"></script>
+<script src="js/users.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/search.js"></script>
+<script src="js/app.js"></script>
+
+<div id="toast" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#DCFCE7;color:#15803D;padding:24px 56px;border-radius:8px;font-size:28px;font-weight:500;font-family:'DM Sans',sans-serif;opacity:0;transition:opacity 0.2s;pointer-events:none;z-index:9999;"></div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+SELECT
+    c.id                AS client_id,
+    c.name              AS client_name,
+    'standard'          AS client_type,
+    CASE WHEN c.is_active = 1 THEN 'TRUE' ELSE 'FALSE' END AS active,
+    c.key_contact_name,
+    c.key_contact_phone,
+    c.key_contact_email,
+    c.address_num,
+    c.address_name,
+    c.address_type,
+    c.address_suburb,
+    c.address_city,
+    c.address_postcode,
+    CASE c.address_state
+        WHEN 'New South Wales'              THEN 'NSW'
+        WHEN 'Victoria'                     THEN 'VIC'
+        WHEN 'Queensland'                   THEN 'QLD'
+        WHEN 'South Australia'              THEN 'SA'
+        WHEN 'Western Australia'            THEN 'WA'
+        WHEN 'Tasmania'                     THEN 'TAS'
+        WHEN 'Northern Territory'           THEN 'NT'
+        WHEN 'Australian Capital Territory' THEN 'ACT'
+        ELSE NULL
+    END AS address_state,
+    COUNT(DISTINCT scs.store_id) AS store_count
+FROM crm.clients c
+JOIN crm.stores_clients_services scs ON c.id = scs.client_id
+WHERE scs.deleted_at IS NULL
+  AND c.name NOT LIKE '%test%'
+  AND c.name NOT LIKE '%qa%'
+  and c.deleted_at is null
+GROUP BY
+    c.id, c.name, c.is_active,
+    c.key_contact_name, c.key_contact_phone, c.key_contact_email,
+    c.address_num, c.address_name, c.address_type,
+    c.address_suburb, c.address_city, c.address_postcode, c.address_state
+HAVING COUNT(DISTINCT scs.store_id) > 0
