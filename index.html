@@ -386,6 +386,11 @@
             <select class="filter-select" id="client-list-service-filter" onchange="filterClients()">
               <option value="">All services</option>
             </select>
+            <select class="filter-select" id="client-filter-active" onchange="filterClients()">
+              <option value="">Active & Inactive</option>
+              <option value="true">Active only</option>
+              <option value="false">Inactive only</option>
+            </select>
           </div>
         </div>
         <div class="table-wrap">
@@ -498,11 +503,16 @@
               <option value="primary">Primary only</option>
               <option value="secondary">Secondary only</option>
             </select>
+            <select class="filter-select" id="group-filter-active" onchange="filterGroups()">
+              <option value="">Active & Inactive</option>
+              <option value="true">Active only</option>
+              <option value="false">Inactive only</option>
+            </select>
           </div>
         </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Group Name</th><th>Client</th><th>Store Count</th><th>Group Type</th><th>Status</th></tr></thead>
+          <table style="table-layout:fixed;">
+            <thead id="groups-thead"></thead>
             <tbody id="groups-tbody"></tbody>
           </table>
         </div>
@@ -559,9 +569,19 @@
         <button class="btn btn-primary" onclick="showAddServiceModal()">+ Add Service</button>
       </div>
       <div class="card">
+        <div class="card-header">
+          <div class="filters-bar" style="margin:0;">
+            <input class="search-input" id="services-search" type="text" placeholder="Search services..." oninput="filterServices()">
+            <select class="filter-select" id="services-filter-active" onchange="filterServices()">
+              <option value="">Active & Inactive</option>
+              <option value="true">Active only</option>
+              <option value="false">Inactive only</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Logo</th><th>Service Name</th><th>Default URL</th><th>Active Enrollments</th><th>Status</th><th></th></tr></thead>
+          <table style="table-layout:fixed;">
+            <thead id="services-thead"></thead>
             <tbody id="services-tbody"></tbody>
           </table>
         </div>
@@ -587,6 +607,7 @@
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('sr','details',this)">Details</button>
         <button class="tab-btn" onclick="switchTab('sr','allocation',this);renderUserAllocationTab()">User Allocation</button>
+        <button class="tab-btn" onclick="switchTab('sr','store-alloc',this);renderStoreAllocationTab()">Store Allocation</button>
       </div>
       <div class="tab-content active" id="sr-tab-details">
         <div class="card">
@@ -655,6 +676,33 @@
             <div style="display:flex;gap:8px;">
               <button class="btn btn-primary" onclick="grantServiceAccess()">Grant Access</button>
               <button class="btn btn-danger" onclick="removeServiceAccess()">Remove Access</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="sr-tab-store-alloc">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:13px;font-weight:600;color:var(--navy);">Store Allocation</span>
+          </div>
+          <div style="padding:20px;">
+            <div class="form-grid" style="margin-bottom:20px;">
+              <div class="form-group">
+                <label class="form-label">Client *</label>
+                <select class="form-select" id="sa-client" onchange="onStoreAllocClientChange()">
+                  <option value="">— Select client —</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Group <span style="color:var(--text-3);font-weight:400;">(optional)</span></label>
+                <select class="form-select" id="sa-group" onchange="updateStoreAllocPreview()">
+                  <option value="">— No group filter —</option>
+                </select>
+              </div>
+            </div>
+            <div id="sa-preview" style="margin-bottom:16px;font-size:13px;color:var(--text-2);min-height:20px;"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-danger" id="sa-remove-btn" onclick="removeEnrollments()" disabled>Remove Enrollment</button>
             </div>
           </div>
         </div>
@@ -746,8 +794,8 @@
           </div>
         </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Client</th><th>Status</th></tr></thead>
+          <table style="table-layout:fixed;">
+            <thead id="users-thead"></thead>
             <tbody id="users-tbody"></tbody>
           </table>
         </div>

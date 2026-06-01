@@ -3,8 +3,15 @@
 // ════════════════════════════════════════
 
 let groupsPage = 1;
-const groupsPerPage = 10;
+let groupsPerPage = 10;
 let filteredGroups = [];
+let groupsSort = { col: 'active', dir: 1 };
+
+function sortGroupsBy(col) {
+  if (groupsSort.col === col) groupsSort.dir *= -1;
+  else { groupsSort.col = col; groupsSort.dir = 1; }
+  renderGroupsTable();
+}
 
 function buildAllGroups() {
   const primary   = DB.groups.map(g=>({...g, _type:'primary',   _id:'p_'+g.group_id}));
@@ -33,10 +40,12 @@ function filterGroups() {
   const q       = (document.getElementById('group-search').value||'').toLowerCase();
   const clientF = document.getElementById('group-filter-client').value;
   const typeF   = document.getElementById('group-filter-type').value;
+  const activeF = document.getElementById('group-filter-active')?.value || '';
   filteredGroups = buildAllGroups().filter(g=>{
     if (q       && !g.group_name.toLowerCase().includes(q)) return false;
     if (clientF && g.client_id !== clientF)                 return false;
     if (typeF   && g._type !== typeF)                       return false;
+    if (activeF && String(g.active) !== activeF)            return false;
     return true;
   });
   groupsPage = 1;
@@ -44,24 +53,59 @@ function filterGroups() {
 }
 
 function renderGroupsTable() {
-  const total = filteredGroups.length;
-  const page  = filteredGroups.slice((groupsPage-1)*groupsPerPage, groupsPage*groupsPerPage);
-  document.getElementById('groups-tbody').innerHTML = page.map(g=>{
-    const storeCount = g._type==='primary'
+  // Pre-compute store counts for sorting
+  const withCounts = filteredGroups.map(g => ({
+    ...g,
+    _storeCount: g._type === 'primary'
       ? new Set(DB.service_enrollments.filter(e=>e.group_id===g.group_id&&e.active).map(e=>e.store_id)).size
-      : (DB.secondary_group_stores||[]).filter(x=>x.secondary_group_id===g.secondary_group_id).length;
+      : (DB.secondary_group_stores||[]).filter(x=>x.secondary_group_id===g.secondary_group_id).length,
+  }));
+
+  // Sort
+  const { col, dir } = groupsSort;
+  withCounts.sort((a, b) => {
+    let av, bv;
+    if      (col === 'name')   { av = a.group_name.toLowerCase();      bv = b.group_name.toLowerCase(); }
+    else if (col === 'client') { av = getClientName(a.client_id).toLowerCase(); bv = getClientName(b.client_id).toLowerCase(); }
+    else if (col === 'count')  { av = a._storeCount;                   bv = b._storeCount; }
+    else if (col === 'type')   { av = a._type;                         bv = b._type; }
+    else if (col === 'active') { av = a.active ? 0 : 1;                bv = b.active ? 0 : 1; }
+    if (av < bv) return -1 * dir;
+    if (av > bv) return  1 * dir;
+    return a.group_name.localeCompare(b.group_name);
+  });
+
+  // Render thead with sort indicators
+  const cols = [
+    { key: 'name',   label: 'Group Name',  width: '35%' },
+    { key: 'client', label: 'Client',       width: '25%' },
+    { key: 'count',  label: 'Store Count',  width: '12%' },
+    { key: 'type',   label: 'Group Type',   width: '15%' },
+    { key: 'active', label: 'Status',       width: '13%' },
+  ];
+  document.getElementById('groups-thead').innerHTML =
+    '<colgroup>' + cols.map(c => `<col style="width:${c.width}">`).join('') + '</colgroup>' +
+    '<tr>' + cols.map(c => {
+      const isActive = groupsSort.col === c.key;
+      const arrow    = isActive ? (groupsSort.dir === 1 ? ' ↑' : ' ↓') : ' ⇅';
+      return `<th style="cursor:pointer;user-select:none;" onclick="sortGroupsBy('${c.key}')">${c.label}<span style="color:${isActive?'var(--navy)':'var(--text-3)'};font-size:11px;">${arrow}</span></th>`;
+    }).join('') + '</tr>';
+
+  const total = withCounts.length;
+  const page  = withCounts.slice((groupsPage-1)*groupsPerPage, groupsPage*groupsPerPage);
+  document.getElementById('groups-tbody').innerHTML = page.map(g => {
     const typeChip = g._type==='primary'
       ? '<span class="badge badge-navy">Primary</span>'
       : '<span class="badge badge-amber">Secondary</span>';
     return `<tr style="cursor:pointer;" onclick="showGroupRecord('${g._type}','${g._type==='primary'?g.group_id:g.secondary_group_id}')">
       <td><strong style="font-weight:500;">${g.group_name}</strong></td>
       <td>${getClientName(g.client_id)}</td>
-      <td><strong style="font-weight:600;color:var(--navy);">${storeCount}</strong></td>
+      <td><strong style="font-weight:600;color:var(--navy);">${g._storeCount}</strong></td>
       <td>${typeChip}</td>
       <td>${activeBadge(g.active)}</td>
     </tr>`;
   }).join('');
-  renderPagination('groups-pagination', total, groupsPage, groupsPerPage, (p)=>{ groupsPage=p; renderGroupsTable(); });
+  renderPagination('groups-pagination', total, groupsPage, groupsPerPage, (p)=>{ groupsPage=p; renderGroupsTable(); }, (pp)=>{ groupsPerPage=pp; groupsPage=1; renderGroupsTable(); });
 }
 
 // ── Group Record ──
@@ -71,7 +115,7 @@ function showGroupRecord(type, id, returnTo) {
   currentGroupType   = type;
   groupReturnContext = returnTo || 'groups';
   if (type==='primary') {
-    currentGroup = DB.groups.find(g=>g.group_id===parseInt(id));
+    currentGroup = DB.groups.find(g=>g.group_id===id);
   } else {
     currentGroup = (DB.secondary_groups||[]).find(g=>g.secondary_group_id===parseInt(id));
   }

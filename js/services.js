@@ -9,17 +9,65 @@ function serviceLogo(s, size=28) {
                onerror="this.style.display='none'">`;
 }
 
+let servicesSort = { col: 'active', dir: 1 };
+
+function sortServicesBy(col) {
+  if (servicesSort.col === col) servicesSort.dir *= -1;
+  else { servicesSort.col = col; servicesSort.dir = 1; }
+  filterServices();
+}
+
 function renderServices() {
-  document.getElementById('services-tbody').innerHTML = [...DB.services].sort((a,b)=>a.service_name.localeCompare(b.service_name)).map(s=>{
-    const count = DB.service_enrollments.filter(e=>e.service_id===s.service_id&&e.active).length;
-    return `<tr style="cursor:pointer;" onclick="showServiceRecord('${s.service_id}')">
+  filterServices();
+}
+
+function filterServices() {
+  const q      = (document.getElementById('services-search')?.value || '').toLowerCase();
+  const active = document.getElementById('services-filter-active')?.value || '';
+
+  let services = DB.services.map(s => ({
+    ...s,
+    _count: DB.service_enrollments.filter(e => e.service_id === s.service_id && e.active).length,
+  }));
+  if (q)      services = services.filter(s => s.service_name.toLowerCase().includes(q) || (s.default_url||'').toLowerCase().includes(q));
+  if (active) services = services.filter(s => String(s.active) === active);
+
+  const { col, dir } = servicesSort;
+  services.sort((a, b) => {
+    let av, bv;
+    if      (col === 'name')   { av = a.service_name.toLowerCase(); bv = b.service_name.toLowerCase(); }
+    else if (col === 'url')    { av = (a.default_url||'').toLowerCase(); bv = (b.default_url||'').toLowerCase(); }
+    else if (col === 'count')  { av = a._count;                     bv = b._count; }
+    else if (col === 'active') { av = a.active ? 0 : 1;             bv = b.active ? 0 : 1; }
+    if (av < bv) return -1 * dir;
+    if (av > bv) return  1 * dir;
+    return a.service_name.localeCompare(b.service_name);
+  });
+
+  const sortableCols = [
+    { key: null,     label: 'Logo',               width: '8%' },
+    { key: 'name',   label: 'Service Name',        width: '25%' },
+    { key: 'url',    label: 'Default URL',          width: '32%' },
+    { key: 'count',  label: 'Active Enrollments',  width: '20%' },
+    { key: 'active', label: 'Status',              width: '15%' },
+  ];
+  document.getElementById('services-thead').innerHTML =
+    '<colgroup>' + sortableCols.map(c => `<col style="width:${c.width}">`).join('') + '</colgroup>' +
+    '<tr>' + sortableCols.map(c => {
+      if (!c.key) return `<th>${c.label}</th>`;
+      const isActive = servicesSort.col === c.key;
+      const arrow    = isActive ? (servicesSort.dir === 1 ? ' ↑' : ' ↓') : ' ⇅';
+      return `<th style="cursor:pointer;user-select:none;" onclick="sortServicesBy('${c.key}')">${c.label}<span style="color:${isActive?'var(--navy)':'var(--text-3)'};font-size:11px;">${arrow}</span></th>`;
+    }).join('') + '</tr>';
+
+  document.getElementById('services-tbody').innerHTML = services.map(s => `
+    <tr style="cursor:pointer;" onclick="showServiceRecord('${s.service_id}')">
       <td>${serviceLogo(s)}</td>
       <td><strong style="font-weight:500;">${s.service_name}</strong></td>
       <td style="font-size:12px;color:var(--text-2);">${s.default_url}</td>
-      <td><span class="badge badge-navy">${count} enrollment${count===1?'':'s'}</span></td>
+      <td><span class="badge badge-navy">${s._count} enrollment${s._count===1?'':'s'}</span></td>
       <td>${activeBadge(s.active)}</td>
-    </tr>`;
-  }).join('');
+    </tr>`).join('');
 }
 
 function editService(id) {
@@ -139,16 +187,31 @@ function toggleServiceEdit(editing) {
 }
 
 function saveServiceDetails() {
-  const s = currentService;
-  const name = document.getElementById('sre-name').value.trim();
+  const s       = currentService;
+  const name    = document.getElementById('sre-name').value.trim();
   if (!name) return alert('Service name is required');
-  s.service_name = name;
-  s.default_url  = document.getElementById('sre-url').value.trim();
-  s.logo_url     = document.getElementById('sre-logo').value.trim();
-  s.active       = document.getElementById('sre-active').value === 'true';
-  populateServiceRecord();
-  renderServices();
-  showToast('Saved');
+  const newActive = document.getElementById('sre-active').value === 'true';
+
+  const applyDetails = () => {
+    s.service_name = name;
+    s.default_url  = document.getElementById('sre-url').value.trim();
+    s.logo_url     = document.getElementById('sre-logo').value.trim();
+    s.active       = newActive;
+    populateServiceRecord();
+    renderServices();
+    showToast('Saved');
+  };
+
+  if (s.active && !newActive) {
+    const storeCount = DB.service_enrollments.filter(e => e.service_id === s.service_id && e.active).length;
+    if (storeCount > 0) {
+      alert(`Cannot deactivate ${s.service_name} — there ${storeCount === 1 ? 'is' : 'are'} ${storeCount} active store enrollment${storeCount !== 1 ? 's' : ''}. Please cancel all active enrollments first.`);
+      return;
+    }
+    applyDetails();
+  } else {
+    applyDetails();
+  }
 }
 
 function renderUserAllocationTab() {
@@ -193,12 +256,12 @@ function onAllocationRoleChange() {
       const primary   = DB.groups.filter(g => g.client_id === clientId);
       const secondary = (DB.secondary_groups || []).filter(g => g.client_id === clientId);
       groups = [
-        ...primary.map(g => ({ id: g.group_id, name: g.group_name })),
-        ...secondary.map(g => ({ id: g.secondary_group_id, name: g.secondary_group_name })),
+        ...primary.map(g => ({ id: `p-${g.group_id}`, name: g.group_name })),
+        ...secondary.map(g => ({ id: `s-${g.secondary_group_id}`, name: g.secondary_group_name })),
       ].sort((a,b) => a.name.localeCompare(b.name));
     }
     groupSelect.innerHTML = '<option value="">No group filter</option>' +
-      groups.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+      groups.map(g => `<option value="${g.id}">${g.name}</option>`).join('');  // values are prefixed p-/s-
   } else {
     groupWrap.style.display = 'none';
   }
@@ -238,9 +301,21 @@ function _getAllocationTargetUsers() {
       users = users.filter(u => u.client_id === clientId);
     }
     if (groupId) {
-      users = users.filter(u =>
-        (u.group_ids || []).includes(groupId) || (u.secondary_group_ids || []).includes(groupId)
-      );
+      if (groupId.startsWith('p-')) {
+        const gId = groupId.slice(2);
+        const g = DB.groups.find(x => x.group_id === gId);
+        if (g) {
+          const storeIds = new Set(DB.service_enrollments.filter(e => e.group_id === gId && e.active).map(e => e.store_id));
+          const accessIds = new Set(DB.user_store_access.filter(a => storeIds.has(a.store_id)).map(a => a.user_id));
+          users = users.filter(u => u.client_id === g.client_id && accessIds.has(u.user_id));
+        } else {
+          users = [];
+        }
+      } else if (groupId.startsWith('s-')) {
+        const sgId = parseInt(groupId.slice(2));
+        const accessIds = new Set(DB.user_secondary_group_access.filter(a => a.secondary_group_id === sgId).map(a => a.user_id));
+        users = users.filter(u => accessIds.has(u.user_id));
+      }
     }
   }
 
@@ -286,5 +361,128 @@ function removeServiceAccess() {
     });
     updateAllocationPreview();
     showToast(`Removed from ${removed} user${removed !== 1 ? 's' : ''}`);
+  });
+}
+
+// ════════════════════════════════════════
+// STORE ALLOCATION
+// ════════════════════════════════════════
+
+function renderStoreAllocationTab() {
+  const clientSelect = document.getElementById('sa-client');
+  const activeClientIds = new Set(
+    DB.service_enrollments
+      .filter(e => e.service_id === currentService.service_id && e.active)
+      .map(e => e.client_id)
+  );
+  clientSelect.innerHTML = '<option value="">— Select client —</option><option value="ALL">All Clients</option>' +
+    DB.clients.filter(c => c.active && activeClientIds.has(c.client_id))
+      .sort((a,b) => a.client_name.localeCompare(b.client_name))
+      .map(c => `<option value="${c.client_id}">${c.client_name}</option>`)
+      .join('');
+  document.getElementById('sa-group').innerHTML = '<option value="">— No group filter —</option>';
+  document.getElementById('sa-preview').textContent = '';
+  document.getElementById('sa-remove-btn').disabled = true;
+}
+
+function onStoreAllocClientChange() {
+  const clientId    = document.getElementById('sa-client').value || null;
+  const groupSelect = document.getElementById('sa-group');
+
+  if (!clientId) {
+    groupSelect.innerHTML = '<option value="">— No group filter —</option>';
+    document.getElementById('sa-remove-btn').disabled = true;
+    document.getElementById('sa-preview').textContent = '';
+    return;
+  }
+  if (clientId === 'ALL') {
+    groupSelect.innerHTML = '<option value="">— No group filter —</option>';
+    groupSelect.disabled = true;
+    updateStoreAllocPreview();
+    return;
+  }
+  groupSelect.disabled = false;
+
+  const primary   = DB.groups.filter(g => g.client_id === clientId && g.active);
+  const secondary = (DB.secondary_groups || []).filter(g => g.client_id === clientId && g.active);
+  const groups = [
+    ...primary.map(g => ({ id: `p-${g.group_id}`, name: `${g.group_name} (Primary)` })),
+    ...secondary.map(g => ({ id: `s-${g.secondary_group_id}`, name: `${g.secondary_group_name} (Secondary)` })),
+  ].sort((a,b) => a.name.localeCompare(b.name));
+
+  groupSelect.innerHTML = '<option value="">— No group filter —</option>' +
+    groups.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+
+  updateStoreAllocPreview();
+}
+
+function _getGroupStoreIds(groupValue) {
+  if (groupValue.startsWith('p-')) {
+    const gId = groupValue.slice(2);
+    return new Set(DB.service_enrollments.filter(e => e.group_id === gId && e.active).map(e => e.store_id));
+  } else {
+    const sgId = parseInt(groupValue.slice(2));
+    return new Set((DB.secondary_group_stores || []).filter(x => x.secondary_group_id === sgId).map(x => x.store_id));
+  }
+}
+
+function updateStoreAllocPreview() {
+  const clientId   = document.getElementById('sa-client').value || null;
+  const groupValue = document.getElementById('sa-group').value || null;
+  const serviceId  = currentService.service_id;
+  const preview    = document.getElementById('sa-preview');
+  const removeBtn  = document.getElementById('sa-remove-btn');
+
+  if (!clientId) {
+    preview.textContent = '';
+    removeBtn.disabled = true;
+    return;
+  }
+
+  if (clientId === 'ALL') {
+    const count = DB.service_enrollments.filter(e => e.service_id === serviceId && e.active).length;
+    preview.textContent = `${count} active enrollment${count !== 1 ? 's' : ''} across all clients.`;
+    removeBtn.disabled = count === 0;
+    return;
+  }
+
+  const enrolledStoreIds = new Set(
+    DB.service_enrollments.filter(e => e.service_id === serviceId && e.client_id === clientId && e.active).map(e => e.store_id)
+  );
+
+  if (groupValue) {
+    const groupStoreIds = _getGroupStoreIds(groupValue);
+    const count = [...groupStoreIds].filter(sid => enrolledStoreIds.has(sid)).length;
+    preview.textContent = `${count} store${count !== 1 ? 's' : ''} in this group are enrolled — ${count} will be resigned.`;
+    removeBtn.disabled = count === 0;
+  } else {
+    const count = enrolledStoreIds.size;
+    preview.textContent = `${count} store${count !== 1 ? 's' : ''} enrolled for this client.`;
+    removeBtn.disabled = count === 0;
+  }
+}
+
+
+function removeEnrollments() {
+  const clientId   = document.getElementById('sa-client').value;
+  const groupValue = document.getElementById('sa-group').value || null;
+  if (!clientId) return;
+
+  const serviceId   = currentService.service_id;
+  let enrollments   = clientId === 'ALL'
+    ? DB.service_enrollments.filter(e => e.service_id === serviceId && e.active)
+    : DB.service_enrollments.filter(e => e.service_id === serviceId && e.client_id === clientId && e.active);
+
+  if (groupValue) {
+    const groupStoreIds = _getGroupStoreIds(groupValue);
+    enrollments = enrollments.filter(e => groupStoreIds.has(e.store_id));
+  }
+
+  const n = enrollments.length;
+  showConfirmToast(`This will remove <strong>${n} store enrollment${n !== 1 ? 's' : ''}</strong> from ${currentService.service_name}. Proceed?`, () => {
+    enrollments.forEach(e => { e.active = false; });
+    populateServiceRecord();
+    updateStoreAllocPreview();
+    showToast(`Removed ${n} enrollment${n !== 1 ? 's' : ''}`);
   });
 }

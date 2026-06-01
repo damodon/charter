@@ -1,5 +1,5 @@
 service_id,service_name,default_url,logo_url,active
-08483c54-949e-44be-86c3-fdf6858e65a6,CRM,https://engage.epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/Engage%2Bon%2Bcolour.svg,TRUE
+08483c54-949e-44be-86c3-fdf6858e65a6,CRM,https://engage.epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/Engage%2Bon%2Bcolour.svg,FALSE
 0cc8faad-9f28-4b1f-a53b-f0a17e7fbab9,My Pharmacy Rewards,https://app.mypharmacyrewards.com.au?epica=true,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/mpr+on+colour.svg,TRUE
 2e1821d8-7b89-427a-913a-e025b6d9efec,Guardian Club Loyalty,https://guardian.mypharmacyrewards.com.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/mpr+on+colour.svg,FALSE
 35cb3ac5-eedc-43a4-94d4-13fdb4741e9c,Fluger Data Service,https://fluger.com.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/DataFeed+on+white.svg,TRUE
@@ -8,8 +8,8 @@ service_id,service_name,default_url,logo_url,active
 7c190d05-2be7-4e1e-9c82-644abb65eea6,Buy It Right,https://www.buyitright.com.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/BuyItRight25+1.svg,TRUE
 933de406-9aaf-4972-9d61-d4ceb6339762,Circana,https://www.circana.com/,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/circana-logo.svg,TRUE
 959c027b-47ec-4a49-a2ec-7587203d00c9,Vaccination Calculator,https://vaxcal.streamlit.app,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/vaxcal%2Bservice.svg,FALSE
-bce9d69d-4740-4f46-bb8c-6ed0e37811f1,Buy It Right Analytics,https://reportal.epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/Reportal%2Bon%2Bcolour.svg,TRUE
-c0644b09-d780-4e07-88d0-af0c7f2c4a53,NPS,https://nps.epica.au/,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/nps.svg,TRUE
-d65ca420-1100-4c50-b1c0-f720ab6579b9,Data feed,http://epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/DataFeed+on+white.svg,TRUE
+bce9d69d-4740-4f46-bb8c-6ed0e37811f1,Buy It Right Analytics,https://reportal.epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/Reportal%2Bon%2Bcolour.svg,FALSE
+c0644b09-d780-4e07-88d0-af0c7f2c4a53,NPS,https://nps.epica.au/,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/nps.svg,FALSE
+d65ca420-1100-4c50-b1c0-f720ab6579b9,Data feed,http://epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/DataFeed+on+white.svg,FALSE
 f4bfcbb8-8dfb-4363-bd27-a99d8a7ea908,Reportal,https://reportal.epica.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/Reportal%2Bon%2Bcolour.svg,TRUE
 f665cba1-d9ec-4f9b-939a-8607c49d7f78,Medmate Data service,https://medmate.com.au,https://kia-asset-prod.s3.ap-southeast-2.amazonaws.com/crm-service-service-logo/medmate.svg,TRUE

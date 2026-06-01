@@ -133,7 +133,7 @@ function showConfirmToast(message, onConfirm) {
   document.body.appendChild(backdrop);
   document.body.appendChild(el);
   const dismiss = () => { el.remove(); backdrop.remove(); };
-  document.getElementById('cft-proceed').addEventListener('click', () => { dismiss(); onConfirm(); });
+  document.getElementById('cft-proceed').addEventListener('click', () => { onConfirm(); dismiss(); });
   document.getElementById('cft-cancel').addEventListener('click', dismiss);
   backdrop.addEventListener('click', dismiss);
 }
@@ -151,19 +151,37 @@ function downloadCSV(filename, headers, rows) {
 }
 
 // ── Pagination ──
-function renderPagination(containerId, total, current, perPage, callback) {
-  const totalPages = Math.ceil(total/perPage);
-  const container = document.getElementById(containerId);
-  if (totalPages <= 1) { container.innerHTML=''; return; }
-  let html = `<span class="pagination-info">Showing ${Math.min((current-1)*perPage+1,total)}–${Math.min(current*perPage,total)} of ${total}</span>`;
-  html += `<button class="page-btn" onclick="(${callback.toString()})(${current-1})" ${current===1?'disabled':''}>‹</button>`;
-  for (let i=1;i<=totalPages;i++) {
-    if (i===1||i===totalPages||Math.abs(i-current)<=1) {
-      html += `<button class="page-btn ${i===current?'active':''}" onclick="(${callback.toString()})(${i})">${i}</button>`;
-    } else if (Math.abs(i-current)===2) {
-      html += `<span style="padding:0 4px;color:var(--text-3);">…</span>`;
-    }
+function renderPagination(containerId, total, current, perPage, callback, perPageCallback) {
+  const totalPages = Math.ceil(total / perPage);
+  const container  = document.getElementById(containerId);
+  if (totalPages <= 1 && !perPageCallback) { container.innerHTML = ''; return; }
+
+  const sizes = [10, 20, 50, 100];
+  let html = '';
+
+  if (perPageCallback) {
+    html += `<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);">Show
+      <select style="height:28px;padding:0 6px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;background:white;cursor:pointer;"
+        onchange="(${perPageCallback.toString()})(parseInt(this.value))">
+        ${sizes.map(s => `<option value="${s}"${s === perPage ? ' selected' : ''}>${s}</option>`).join('')}
+      </select>
+    </span>`;
   }
-  html += `<button class="page-btn" onclick="(${callback.toString()})(${current+1})" ${current===totalPages?'disabled':''}>›</button>`;
+
+  if (totalPages > 1) {
+    html += `<span class="pagination-info">Showing ${Math.min((current-1)*perPage+1, total)}–${Math.min(current*perPage, total)} of ${total}</span>`;
+    html += `<button class="page-btn" onclick="(${callback.toString()})(${current-1})" ${current===1?'disabled':''}>‹</button>`;
+    for (let i = 1; i <= totalPages; i++) {
+      if (i===1||i===totalPages||Math.abs(i-current)<=1) {
+        html += `<button class="page-btn ${i===current?'active':''}" onclick="(${callback.toString()})(${i})">${i}</button>`;
+      } else if (Math.abs(i-current)===2) {
+        html += `<span style="padding:0 4px;color:var(--text-3);">…</span>`;
+      }
+    }
+    html += `<button class="page-btn" onclick="(${callback.toString()})(${current+1})" ${current===totalPages?'disabled':''}>›</button>`;
+  } else {
+    html += `<span class="pagination-info">${total} result${total !== 1 ? 's' : ''}</span>`;
+  }
+
   container.innerHTML = html;
 }

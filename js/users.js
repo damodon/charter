@@ -3,9 +3,16 @@
 // ════════════════════════════════════════
 
 let usersPage = 1;
-const usersPerPage = 10;
+let usersPerPage = 10;
 let filteredUsers = [];
 let currentUserRecord = null;
+let usersSort = { col: 'active', dir: 1 };
+
+function sortUsersBy(col) {
+  if (usersSort.col === col) usersSort.dir *= -1;
+  else { usersSort.col = col; usersSort.dir = 1; }
+  renderUsersTable();
+}
 let userStoresPending = null;
 
 let _userProceedWarning = false;
@@ -87,8 +94,37 @@ function renderUsers() {
 }
 
 function renderUsersTable() {
-  const total = filteredUsers.length;
-  const page  = filteredUsers.slice((usersPage-1)*usersPerPage, usersPage*usersPerPage);
+  const cols = [
+    { key: 'name',   label: 'Name',   width: '22%' },
+    { key: 'email',  label: 'Email',  width: '28%' },
+    { key: 'role',   label: 'Role',   width: '15%' },
+    { key: 'client', label: 'Client', width: '22%' },
+    { key: 'active', label: 'Status', width: '13%' },
+  ];
+
+  const { col, dir } = usersSort;
+  const sorted = [...filteredUsers].sort((a, b) => {
+    let av, bv;
+    if      (col === 'name')   { av = (a.display_name || '').toLowerCase();         bv = (b.display_name || '').toLowerCase(); }
+    else if (col === 'email')  { av = (a.email || '').toLowerCase();                bv = (b.email || '').toLowerCase(); }
+    else if (col === 'role')   { av = (DB.role_definitions.find(r=>r.role_id===a.role_id)?.display_name||'').toLowerCase(); bv = (DB.role_definitions.find(r=>r.role_id===b.role_id)?.display_name||'').toLowerCase(); }
+    else if (col === 'client') { av = getClientName(a.client_id).toLowerCase();     bv = getClientName(b.client_id).toLowerCase(); }
+    else if (col === 'active') { av = a.active ? 0 : 1;                             bv = b.active ? 0 : 1; }
+    if (av < bv) return -1 * dir;
+    if (av > bv) return  1 * dir;
+    return (a.display_name || '').localeCompare(b.display_name || '');
+  });
+
+  document.getElementById('users-thead').innerHTML =
+    '<colgroup>' + cols.map(c => `<col style="width:${c.width}">`).join('') + '</colgroup>' +
+    '<tr>' + cols.map(c => {
+      const isActive = usersSort.col === c.key;
+      const arrow    = isActive ? (usersSort.dir === 1 ? ' ↑' : ' ↓') : ' ⇅';
+      return `<th style="cursor:pointer;user-select:none;" onclick="sortUsersBy('${c.key}')">${c.label}<span style="color:${isActive?'var(--navy)':'var(--text-3)'};font-size:11px;">${arrow}</span></th>`;
+    }).join('') + '</tr>';
+
+  const total = sorted.length;
+  const page  = sorted.slice((usersPage-1)*usersPerPage, usersPage*usersPerPage);
   document.getElementById('users-tbody').innerHTML = page.map(u => `
     <tr style="cursor:pointer;" onclick="showUserRecord('${u.user_id}')">
       <td>
@@ -100,7 +136,7 @@ function renderUsersTable() {
       <td style="color:var(--text-2);font-size:13px;">${u.client_id ? getClientName(u.client_id) : '—'}</td>
       <td>${activeBadge(u.active)}</td>
     </tr>`).join('');
-  renderPagination('users-pagination', total, usersPage, usersPerPage, (p) => { usersPage = p; renderUsersTable(); });
+  renderPagination('users-pagination', total, usersPage, usersPerPage, (p) => { usersPage = p; renderUsersTable(); }, (pp) => { usersPerPage = pp; usersPage = 1; renderUsersTable(); });
 }
 
 // ── User Record ──

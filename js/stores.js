@@ -11,7 +11,7 @@ function dataDateBadge(dateStr) {
 }
 
 let storesPage = 1;
-const storesPerPage = 10;
+let storesPerPage = 10;
 let filteredStores = [];
 
 // ── Stores List ──
@@ -64,7 +64,7 @@ function renderStoresTable() {
       <td>${storeStatusBadge(p.status)}</td>
     </tr>`;
   }).join('');
-  renderPagination('stores-pagination', total, storesPage, storesPerPage, (p)=>{ storesPage=p; renderStoresTable(); });
+  renderPagination('stores-pagination', total, storesPage, storesPerPage, (p)=>{ storesPage=p; renderStoresTable(); }, (pp)=>{ storesPerPage=pp; storesPage=1; renderStoresTable(); });
 }
 
 // ── Store Record ──
@@ -408,8 +408,19 @@ function showEditEnrollmentModal(enrollment_id) {
       </div>
     </div>
     ${dangerActions}`, ()=>{
+    const editCsi = (document.getElementById('ee-csi').value || '').trim();
+    if (editCsi) {
+      const csiDupe = DB.service_enrollments.find(x =>
+        x.client_id === e.client_id && x.service_id === e.service_id &&
+        (x.client_store_id || '').trim() === editCsi && x.enrollment_id !== e.enrollment_id
+      );
+      if (csiDupe) {
+        const dupStore = DB.stores.find(s => s.store_id === csiDupe.store_id);
+        return alert(`Client Store ID "${editCsi}" is already assigned to ${dupStore ? dupStore.store_name : 'another store'} for ${getClientName(e.client_id)} / ${getServiceName(e.service_id)}.`);
+      }
+    }
     e.group_id        = document.getElementById('ee-group').value || null;
-    e.client_store_id = document.getElementById('ee-csi').value;
+    e.client_store_id = editCsi;
     e.installed_date  = document.getElementById('ee-installed').value;
     e.resignation_notification_date = document.getElementById('ee-notice').value;
     e.resigned_date   = document.getElementById('ee-resigned').value;
@@ -504,12 +515,24 @@ function showAddEnrollmentModal() {
       return;
     }
 
+    const newCsi = (document.getElementById('ne-csi').value || '').trim();
+    if (newCsi) {
+      const csiDupe = DB.service_enrollments.find(e =>
+        e.client_id === clientId && e.service_id === serviceId &&
+        (e.client_store_id || '').trim() === newCsi && e.store_id !== currentStore.store_id
+      );
+      if (csiDupe) {
+        const dupStore = DB.stores.find(s => s.store_id === csiDupe.store_id);
+        return alert(`Client Store ID "${newCsi}" is already assigned to ${dupStore ? dupStore.store_name : 'another store'} for ${getClientName(clientId)} / ${getServiceName(serviceId)}.`);
+      }
+    }
+
     DB.service_enrollments.push({
       enrollment_id: genId(), store_id: currentStore.store_id,
       client_id: clientId,
       group_id: document.getElementById('ne-group').value || null,
       service_id: serviceId,
-      client_store_id: document.getElementById('ne-csi').value,
+      client_store_id: newCsi,
       installed_date: document.getElementById('ne-installed').value,
       resignation_notification_date: '', resigned_date: '', active: true
     });

@@ -3,10 +3,10 @@
 // ════════════════════════════════════════
 
 let clientsPage = 1;
-const clientsPerPage = 10;
+let clientsPerPage = 10;
 let filteredClients = [];
-let clientsSortCol = 'name';
-let clientsSortDir = 'asc';
+let clientsSortCol = 'status';
+let clientsSortDir = 'desc';
 
 function sortClients(col) {
   if (clientsSortCol === col) {
@@ -77,12 +77,14 @@ function loadClientMetrics() {
 function filterClients() {
   const q         = document.getElementById('client-search').value.toLowerCase();
   const type      = document.getElementById('client-filter-type').value;
+  const active    = document.getElementById('client-filter-active')?.value || '';
   const serviceId = getListServiceFilter();
 
   filteredClients = DB.clients.filter(c => {
-    const matchQ    = !q || c.client_name.toLowerCase().includes(q);
-    const matchType = !type || c.client_type === type;
-    return matchQ && matchType;
+    const matchQ      = !q      || c.client_name.toLowerCase().includes(q);
+    const matchType   = !type   || c.client_type === type;
+    const matchActive = !active || String(c.active) === active;
+    return matchQ && matchType && matchActive;
   });
 
   clientsPage = 1;
@@ -99,8 +101,8 @@ function renderClients() {
       ).join('');
   }
   clientMetricsLoaded = false;
-  clientsSortCol = 'name';
-  clientsSortDir = 'asc';
+  clientsSortCol = 'status';
+  clientsSortDir = 'desc';
   filteredClients = [...DB.clients];
   renderClientsTable();
 }
@@ -114,7 +116,7 @@ function renderClientsTable() {
     const dir = clientsSortDir === 'asc' ? 1 : -1;
     if (clientsSortCol === 'name')   return dir * a.client_name.localeCompare(b.client_name);
     if (clientsSortCol === 'type')   return dir * a.client_type.localeCompare(b.client_type);
-    if (clientsSortCol === 'status') return dir * ((a.active ? 1 : 0) - (b.active ? 1 : 0));
+    if (clientsSortCol === 'status') { const diff = (a.active ? 1 : 0) - (b.active ? 1 : 0); return diff !== 0 ? dir * diff : a.client_name.localeCompare(b.client_name); }
     if (clientMetricsLoaded && metricCols.includes(clientsSortCol)) {
       const ca = getClientCounts(a.client_id, serviceId);
       const cb = getClientCounts(b.client_id, serviceId);
@@ -191,7 +193,7 @@ function renderClientsTable() {
     </tr>`;
   }
 
-  renderPagination('clients-pagination', total, clientsPage, clientsPerPage, (p)=>{ clientsPage=p; renderClientsTable(); });
+  renderPagination('clients-pagination', total, clientsPage, clientsPerPage, (p)=>{ clientsPage=p; renderClientsTable(); }, (pp)=>{ clientsPerPage=pp; clientsPage=1; renderClientsTable(); });
 }
 
 // ── Client Record ──
